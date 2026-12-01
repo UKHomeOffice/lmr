@@ -2,22 +2,7 @@
 
 const dateComponent = require('hof').components.date;
 const countries = require('hof').utils.countries();
-const validators = require('hof/controller/validation/validators');
-
-/**
- * Validation rule to validate the postcode for 'England'.
- * @param {string} value - The value to be checked.
- * @constant isValidPostcode - The value to check the input is valid postcode or not using HOF 'postcode' validator.
- * isValidPostcode value will be false for the invalid postcode
- * @returns {boolean} - Returns true if the value is valid England postcode, otherwise false.
- */
-function englandPostcodeValidator(value) {
-  const isValidPostcode = validators.postcode(value);
-  // Regex validation to only allow postcodes within England.
-  // Includes Wales/England and Scotland/England postcode areas which are cross-bordered (DG, HR, LD, LL, NP, SY)
-  // eslint-disable-next-line
-  return isValidPostcode && validators.regex(value, /^(A[L]|B[ABDHLNRS]?|C[ABHMORTVW]|D[AEGHLNTY]|E[CNX]?|F[Y]|G[LU]|H[ADGPRUX]|I[GP]|K[T]|L[ADELNSU]?|M[EK]?|N[EGNPRW]?|O[LX]|P[ELOR]|R[GHM]|S[EGKLMNOPRSTWY]?|T[AFNQRSW]|UB|W[ACDFNRSV]?|YO)([A-Za-z\d]{1,2})\s?([A-Za-z\d]{3})$/);
-}
+const { englandPostcodeValidator } = require('../../../lib/utilities');
 
 module.exports = {
   'move-date': dateComponent('move-date', {
