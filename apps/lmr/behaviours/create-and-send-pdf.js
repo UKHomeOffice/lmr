@@ -1,6 +1,6 @@
 
 const fs = require('node:fs');
-const path = require('path');
+const path = require('node:path');
 const moment = require('moment');
 const config = require('../../../config');
 const utilities = require('../../../lib/utilities');
@@ -74,7 +74,8 @@ module.exports = class CreateAndSendPDF {
       }
 
       await notifyClient.sendEmail(submissionTemplateId, req.sessionModel.get('landlord-email'), {
-        personalisation: Object.assign({}, personalisations, {
+        personalisation: {
+          ...personalisations,
           link_to_file: notifyClient.prepareUpload(pdfData, { confirmEmailBeforeDownload: false }),
           full_name: req.sessionModel.get('tenant-full-name'),
           ref_number: req.sessionModel.get('reference-number'),
@@ -94,7 +95,7 @@ module.exports = class CreateAndSendPDF {
           email: req.sessionModel.get('landlord-email'),
           has_phone: req.sessionModel.get('landlord-phone').length > 0 ? 'yes' : 'no',
           phone: req.sessionModel.get('landlord-phone')
-        })
+        }
       });
 
       const trackedPageStartTime = Number(req.sessionModel.get('session.started.timestamp'));
@@ -118,7 +119,8 @@ module.exports = class CreateAndSendPDF {
       }
 
       await notifyClient.sendEmail(caseworkersubmissionTemplateId, caseworkerEmail, {
-        personalisation: Object.assign({}, personalisations, {
+        personalisation: {
+          ...personalisations,
           link_to_file: notifyClient.prepareUpload(pdfData, { confirmEmailBeforeDownload: false }),
           full_name: req.sessionModel.get('tenant-full-name'),
           ref_number: req.sessionModel.get('reference-number'),
@@ -138,7 +140,7 @@ module.exports = class CreateAndSendPDF {
           email: req.sessionModel.get('landlord-email'),
           has_phone: req.sessionModel.get('landlord-phone').length > 0 ? 'yes' : 'no',
           phone: req.sessionModel.get('landlord-phone')
-        })
+        }
       });
 
       const trackedPageStartTime = Number(req.sessionModel.get('session.started.timestamp'));
@@ -174,7 +176,7 @@ module.exports = class CreateAndSendPDF {
   sortSections(locals) {
     const translations = require('../translations/src/en/pages.json');
     const sectionHeaders = Object.values(translations.confirm.sections);
-    const orderedSections = _.map(sectionHeaders, obj => obj.header);
+    const orderedSections = sectionHeaders.map(obj => obj.header);
     let rows = locals.rows;
 
     rows = rows.slice().sort((a, b) => orderedSections.indexOf(a.section) - orderedSections.indexOf(b.section));

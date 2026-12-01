@@ -176,6 +176,22 @@ describe('Create and send PDF', () => {
       sessionValues['landlord-full-name']);
   });
 
+  for (const method of ['sendLandlordEmailWithAttachment', 'sendCaseworkerEmailWithAttachment']) {
+    it(`preserves configured personalisations and overrides conflicts in ${method}`, async () => {
+      const sendEmail = sinon.stub(utilities.NotifyClient.prototype, 'sendEmail').resolves();
+      sinon.stub(utilities.NotifyClient.prototype, 'prepareUpload').returns('prepared attachment');
+      const personalisations = { source: 'lmr', full_name: 'override' };
+      const pdf = new CreateAndSendPDF({ notifyPersonalisations: personalisations });
+
+      await pdf[method](createRequest(), Buffer.from('pdf'));
+
+      const sent = sendEmail.firstCall.args[2].personalisation;
+      assert.equal(sent.source, 'lmr');
+      assert.equal(sent.full_name, sessionValues['tenant-full-name']);
+      assert.deepEqual(personalisations, { source: 'lmr', full_name: 'override' });
+    });
+  }
+
   it('logs and rethrows Notify errors using the provider error message', async () => {
     const error = { response: { data: { errors: ['Rejected'] } } };
     sinon.stub(utilities.NotifyClient.prototype, 'sendEmail').rejects(error);
