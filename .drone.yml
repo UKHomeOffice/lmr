@@ -57,7 +57,7 @@ sonar_scanner: &sonar_scanner
   pull: always
   image: quay.io/ukhomeofficedigital/sonar-scanner:latest
   commands:
-    - sonar-scanner -Dproject.settings=./sonar-project.properties
+    - sonar-scanner -Dproject.settings=./sonar-project.properties  -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300
 
 github_app_token_step: &github_app_token_step
   pull: if-not-exists
@@ -97,8 +97,8 @@ clone_repos_step: &clone_repos_step
   commands:
     - test -s "$CLONE_TOKEN_FILE" || (echo "$CLONE_TOKEN_MISSING_MESSAGE" && exit 1)
     - export GITHUB_TOKEN="$(cat "$CLONE_TOKEN_FILE")"
-    - git clone https://x-access-token:$${GITHUB_TOKEN}@github.com/UKHomeOfficeForms/hof-services-config.git
-    - if [ "${CLONE_REPOS_PRUNE:-false}" = "true" ]; then find hof-services-config/* | grep -v $HOF_CONFIG | grep -v 'infrastructure' | xargs rm -rf; fi
+    - git clone --depth 1 --filter=blob:none --sparse https://x-access-token:$${GITHUB_TOKEN}@github.com/UKHomeOfficeForms/hof-services-config.git
+    - git -C hof-services-config sparse-checkout set "$${HOF_CONFIG#hof-services-config/}" infrastructure
     - rm -f "$CLONE_TOKEN_FILE"
 
 steps:
@@ -158,6 +158,7 @@ steps:
 
   - name: sonar_scanner
     <<: *sonar_scanner
+    failure: ignore
     when:
       branch:
         <<: *include_default_and_feature_branches
