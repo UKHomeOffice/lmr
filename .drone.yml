@@ -830,6 +830,9 @@ steps:
           --arg preview "$preview" \
           --arg report "$full_report" \
           --arg color "$attachment_color" \
+          --arg test_status "$test_status" \
+          --arg passed_gif_url "https://slack-imgs.com/?c=1&o1=ro&url=https%3A%2F%2Fmedia.giphy.com%2Fmedia%2FxT5LMMETA7GN69gE7u%2Fgiphy.gif" \
+          --arg failed_gif_url "https://slack-imgs.com/?c=1&o1=ro&url=https%3A%2F%2Fmedia.giphy.com%2Fmedia%2FgXF3P4m5CMPTy%2Fgiphy.gif" \
           '{
             text: $preview,
             mrkdwn: false,
@@ -837,7 +840,8 @@ steps:
               color: $color,
               fallback: $preview,
               text: $report,
-              mrkdwn_in: ["text"]
+              mrkdwn_in: ["text"],
+              image_url: (if $test_status == "Passed" then $passed_gif_url else $failed_gif_url end)
             }]
           }')
         http_code=$(curl -sS -o /tmp/slack_response.txt -w "%{http_code}" \

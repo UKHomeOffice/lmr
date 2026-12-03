@@ -61,6 +61,7 @@ preview contains only the report heading, “Nightly Playwright Tests,” and th
 Playwright `Status: Passed|Failed`. The colored attachment contains the expanded
 report, including the actual Drone build status separately from Playwright test
 status, branch, environment URL, build link, and outcome counts and percentages.
+The attachment also includes a GIF reflecting whether the tests passed or failed.
 It contains no individual test details and uses Slack's native “Show more” /
 “Show less” behavior. Missing or invalid status/results are explicitly marked
 invalid rather than reported as a successful zero-test run. A published Allure
