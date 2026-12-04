@@ -12,7 +12,7 @@ export class lmrSummaryPage extends basePage {
     }
 
     async completeSummaryPage() {
-        await this.assertPageTitle(this.page, await this.expectedPageTitle());
+        await this.assertPageTitle(await this.expectedPageTitle());
         await this.click(this.continueButton);
     }
 }
