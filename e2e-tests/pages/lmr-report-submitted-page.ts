@@ -16,6 +16,6 @@ export class lmrReportSubmittedPage extends basePage {
     }
 
     async completeReportSubmittedPage() {
-        await this.assertPageTitle(this.page, await this.expectedPageTitle());
+        await this.assertPageTitle(await this.expectedPageTitle());
     }
 }
