@@ -48,8 +48,7 @@
     "morgan": "^1.12.1",
     "proxy-addr": "^2.0.8",
     "qs": "^6.16.1",
-    "uuid": "^13.0.1",
-    "glob": "^14.0.6"
+    "uuid": "^13.0.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
