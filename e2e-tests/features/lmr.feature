@@ -11,6 +11,7 @@ Feature: LMR Test
       | T1: All field completed               |
       | T2: Optional field values not entered |
 
+
   Scenario: Landlord make a report - links
     Given I visit the Landlord's make a report Page
     Then link text "checking their relevant documents" is displayed and is associated to url "https://www.gov.uk/government/publications/right-to-rent-document-checks-a-user-guide"
