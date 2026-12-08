@@ -16,7 +16,6 @@ environment:
   HOF_CONFIG: hof-services-config/Landlords_Make_A_Report
   NON_PROD_AVAILABILITY: Mon-Fri 08:00-23:00 Europe/London
   READY_FOR_TEST_DELAY: 20s
-  NIGHTLY_E2E_BASE_URL: lmr.internal.uat.sas-notprod.homeoffice.gov.uk
 
 include_default_branch: &include_default_branch
   include:
@@ -616,6 +615,8 @@ steps:
     pull: if-not-exists
     image: mcr.microsoft.com/playwright:v1.64.1-noble
     environment:
+      NIGHTLY_E2E_BASE_URL:
+        from_secret: NIGHTLY_E2E_BASE_URL
       SAS_HOF_EMAIL:
         from_secret: SAS_HOF_EMAIL
     volumes:
