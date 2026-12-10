@@ -12,7 +12,7 @@
     "start:dev": "hof-build watch --env",
     "test": "yarn run test:unit && yarn run test:lint",
     "test:lint": "eslint . --config ./node_modules/eslint-config-hof/default.js",
-    "test:unit": "LOG_LEVEL=error nyc _mocha \"test/_unit/**/*.spec.js\"",
+    "test:unit": "LOG_LEVEL=error nyc --reporter=text --reporter=lcov mocha --fail-zero \"test/_unit/**/*.spec.js\"",
     "bddgen": "bddgen",
     "allure:clear": "node -e \"require('node:fs').rmSync('allure-results', { recursive: true, force: true })\"",
     "allure:generate": "allure generate allure-results --clean --single-file -o allure-report",

@@ -28,6 +28,13 @@ $ yarn start:dev
 Then visit: [http://localhost:8080/](http://localhost:8080/) to access the start page.
 > **Note**: You will need the html-pdf-converter service running on a separate port to this service in order to test the email functionality
 
+### Unit tests and coverage
+
+Run `yarn run test:unit` to execute the unit tests and generate both console
+coverage output and `coverage/lcov.info` for Sonar. Use the `mocha` executable;
+Mocha 12 no longer provides `_mocha`. The command fails if no tests run, and the
+Drone unit-test step also checks that the LCOV report exists and is non-empty.
+
 ### Workaround for running E2E tests locally
 In order to run e2e test locally, set `PLAYWRIGHT_BASE_URL` in the `.env` file to a branch URL.
 
