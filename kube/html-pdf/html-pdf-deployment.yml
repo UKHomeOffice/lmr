@@ -54,7 +54,6 @@ spec:
             runAsNonRoot: true
 
         - name: nginx-proxy
-          # nginx-proxy-govuk:v4
           image: 340268328991.dkr.ecr.eu-west-2.amazonaws.com/sas/hof-nginx:1.0.0@sha256:f6d6b12a0390b819ef51d6c4de9258e510fa1ac265b58b3aa10d0966698bf498
           resources:
             requests:
