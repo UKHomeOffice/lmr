@@ -55,8 +55,9 @@ Configure Drone secrets `hof_ukho_gh_app_id`, `hof_ukho_gh_app_pk`, and
 The existing `HOF_GH_APP_*` secrets remain responsible for cloning configuration.
 The token file is removed after publishing, including on failure.
 
-The existing `nightly_e2e_playwright` Drone cron runs against
-the configured `NIGHTLY_E2E_BASE_URL` (the LMR UAT environment in `.drone.yml`).
+The existing `nightly_e2e_playwright` Drone cron runs against the URL configured
+in the `NIGHTLY_E2E_BASE_URL` Drone secret. The test and Slack notification
+steps both receive this secret so the notification can display the tested URL.
 Configure its schedule in Drone; this change does not create or change the
 schedule. Each run writes the Playwright JSON report and a compact JSON outcome
 summary, and generates a single-file Allure HTML report when Allure results are
