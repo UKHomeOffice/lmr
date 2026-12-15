@@ -19,8 +19,8 @@ export class basePage {
     }
 
     // Assertion page title
-    async assertPageTitle(page: Page, title: string) {
-        await expect(page).toHaveTitle(title);
+    async assertPageTitle(title: string) {
+        await expect(this.page).toHaveTitle(title);
     }
 
     async assertAccessibility() {
@@ -57,11 +57,6 @@ export class basePage {
 
     async clickContinueButton() {
         await this.click(this.continueButton);
-    }
-
-    // Visibility check
-    async isVisible(locator: Locator) {
-        return await locator.isVisible();
     }
 
     async selectCheckboxOptionWithText(optionText: string) {
@@ -146,12 +141,12 @@ export class basePage {
         await this.type(yearLocator, yearVal);
     }
 
-    async linkTextIsDisplayed(page: Page, linkText: string): Promise<boolean> {
-        return await page.getByRole('link', { name: linkText }).isVisible();
+    async linkTextIsDisplayed(linkText: string): Promise<boolean> {
+        return await this.page.getByRole('link', { name: linkText }).isVisible();
     }
 
-    async getUrlForLinkText(page: Page, linkText: string): Promise<string | null> {
-        return await page.getByRole('link', { name: linkText }).getAttribute('href');
+    async getUrlForLinkText(linkText: string): Promise<string | null> {
+        return await this.page.getByRole('link', { name: linkText }).getAttribute('href');
     }
 
     async getThereIsAProblemTextErrorText(): Promise<string | null> {

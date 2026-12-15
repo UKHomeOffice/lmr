@@ -30,7 +30,7 @@ export class lmrMakeAReportPage extends basePage {
     }
 
     async completeLandingPageForm() {
-        await this.assertPageTitle(this.page, await this.expectedPageTitle());
+        await this.assertPageTitle(await this.expectedPageTitle());
 
         if (await this.acceptCookieButton.isVisible()) {
             await this.click(this.acceptCookieButton);

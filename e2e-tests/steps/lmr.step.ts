@@ -41,9 +41,9 @@ Then('I am navigated to {string} page', async ({ pages }, expectedPageHeaderText
   await expect(actualPageHeaderTextLocator).toHaveText(expectedPageHeaderText);
 });
 
-Then('link text {string} is displayed and is associated to url {string}', async ({ page, pages }, linkText: string, expectedUrl: string) => {
-  const isVisible = await pages.lmrMakeAReportPage.linkTextIsDisplayed(page, linkText);
-  const actualUrl = await pages.lmrMakeAReportPage.getUrlForLinkText(page, linkText);
+Then('link text {string} is displayed and is associated to url {string}', async ({ pages }, linkText: string, expectedUrl: string) => {
+  const isVisible = await pages.lmrMakeAReportPage.linkTextIsDisplayed(linkText);
+  const actualUrl = await pages.lmrMakeAReportPage.getUrlForLinkText(linkText);
   expect(isVisible).toBe(true);
   expect(actualUrl).toMatch(expectedUrl);
 });
