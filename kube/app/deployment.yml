@@ -129,7 +129,7 @@ spec:
               name: public
 
         - name: nginx-proxy
-          image: 340268328991.dkr.ecr.eu-west-2.amazonaws.com/sas/hof-nginx:1.0.0@sha256:f6d6b12a0390b819ef51d6c4de9258e510fa1ac265b58b3aa10d0966698bf498
+          image: 340268328991.dkr.ecr.eu-west-2.amazonaws.com/sas/hof-nginx:1.0.1@sha256:b6487c7e42f7ef45bf2b3742e188629e4fdf2ad495fcf6c9df88a865e32304c8
           resources:
             requests:
               memory: 10Mi
