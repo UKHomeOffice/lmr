@@ -75,6 +75,10 @@ spec:
             # client_body_buffer_size 10m gives NGINX enough memory to hold an accepted request body instead of buffering it to disk. NAXSI cannot inspect a disk-buffered body and may block it.
             - name: ADD_NGINX_SERVER_CFG
               value: "client_body_buffer_size 10m;"
+            # Allow SQL-keyword matches in the HTML template sent to the PDF converter.
+            # Keep the exception limited to this field, endpoint and NAXSI rule.
+            - name: EXTRA_NAXSI_RULES
+              value: 'BasicRule wl:1000 "mz:$BODY_VAR:template|$URL:/convert";'
           securityContext:
             runAsNonRoot: true
           ports:
