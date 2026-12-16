@@ -97,7 +97,7 @@ clone_repos_step: &clone_repos_step
   commands:
     - test -s "$CLONE_TOKEN_FILE" || (echo "$CLONE_TOKEN_MISSING_MESSAGE" && exit 1)
     - export GITHUB_TOKEN="$(cat "$CLONE_TOKEN_FILE")"
-    - git clone --branch LMR-79 --depth 1 --filter=blob:none --sparse https://x-access-token:$${GITHUB_TOKEN}@github.com/UKHomeOfficeForms/hof-services-config.git
+    - git clone --depth 1 --filter=blob:none --sparse https://x-access-token:$${GITHUB_TOKEN}@github.com/UKHomeOfficeForms/hof-services-config.git
     - git -C hof-services-config sparse-checkout set "$${HOF_CONFIG#hof-services-config/}" infrastructure
     - rm -f "$CLONE_TOKEN_FILE"
 
