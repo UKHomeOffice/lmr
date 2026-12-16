@@ -69,6 +69,12 @@ spec:
               value: "8001"
             - name: HTTPS_REDIRECT
               value: "FALSE"
+            # Set the maximum allowed client request body size,CLIENT_MAX_BODY_SIZE=10 sets the maximum accepted request size to 10 MiB. Anything larger is rejected with HTTP 413.
+            - name: CLIENT_MAX_BODY_SIZE
+              value: "10"
+            # client_body_buffer_size 10m gives NGINX enough memory to hold an accepted request body instead of buffering it to disk. NAXSI cannot inspect a disk-buffered body and may block it.
+            - name: ADD_NGINX_SERVER_CFG
+              value: "client_body_buffer_size 10m;"
           securityContext:
             runAsNonRoot: true
           ports:
