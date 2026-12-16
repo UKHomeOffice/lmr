@@ -78,7 +78,7 @@ spec:
             # Allow SQL-keyword matches in the HTML template sent to the PDF converter.
             # Keep the exception limited to this field, endpoint and NAXSI rule.
             - name: EXTRA_NAXSI_RULES
-              value: 'BasicRule wl:1000 "mz:$BODY_VAR:template|$URL:/convert";'
+              value: BasicRule wl:1000 "mz:$BODY_VAR:template|$URL:/convert";
           securityContext:
             runAsNonRoot: true
           ports:
