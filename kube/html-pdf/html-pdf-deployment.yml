@@ -63,22 +63,7 @@ spec:
               cpu: 250m
               memory: 256Mi
           env:
-            - name: PROXY_SERVICE_HOST
-              value: 127.0.0.1
-            - name: PROXY_SERVICE_PORT
-              value: "8001"
-            - name: HTTPS_REDIRECT
-              value: "FALSE"
-            # Set the maximum allowed client request body size,CLIENT_MAX_BODY_SIZE=10 sets the maximum accepted request size to 10 MiB. Anything larger is rejected with HTTP 413.
-            - name: CLIENT_MAX_BODY_SIZE
-              value: "10"
-            # client_body_buffer_size 10m gives NGINX enough memory to hold an accepted request body instead of buffering it to disk. NAXSI cannot inspect a disk-buffered body and may block it.
-            - name: ADD_NGINX_SERVER_CFG
-              value: "client_body_buffer_size 10m;"
-            # Allow SQL-keyword matches in the HTML template sent to the PDF converter.
-            # Keep the exception limited to this field, endpoint and NAXSI rule.
-            - name: EXTRA_NAXSI_RULES
-              value: 'BasicRule wl:0 "mz:$BODY_VAR:template|$URL:/convert";'
+{{ file .NGINX_SETTINGS | indent 12 }}
           securityContext:
             runAsNonRoot: true
           ports:
