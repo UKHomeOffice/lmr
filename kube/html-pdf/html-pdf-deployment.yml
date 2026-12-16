@@ -69,8 +69,6 @@ spec:
               value: "8001"
             - name: HTTPS_REDIRECT
               value: "FALSE"
-            - name: CLIENT_MAX_BODY_SIZE
-              value: "10"
           securityContext:
             runAsNonRoot: true
           ports:
