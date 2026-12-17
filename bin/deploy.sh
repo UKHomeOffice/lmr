@@ -6,6 +6,7 @@ export INGRESS_EXTERNAL_ANNOTATIONS=$HOF_CONFIG/ingress-external-annotations.yam
 export CLUE_INGRESS_EXTERNAL_ANNOTATIONS=$HOF_CONFIG/clue-ingress-external-annotations.yaml
 export CONFIGMAP_VALUES=$HOF_CONFIG/configmap-values.yaml
 export NGINX_SETTINGS=$HOF_CONFIG/nginx-settings.yaml
+export HTML_PDF_NGINX_SETTINGS=$HOF_CONFIG/html-pdf-nginx-settings.yaml
 export FORWARD_PROXY_NGINX_SETTINGS=$HOF_CONFIG/forward-proxy-nginx-settings.yaml
 export DATA_SERVICE_EXTERNAL_ANNOTATIONS=$HOF_CONFIG/data-service-external-annotations.yaml
 
