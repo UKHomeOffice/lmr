@@ -42,7 +42,7 @@
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.5",
     "allure-commandline": "^2.46.2",
-    "allure-playwright": "^3.16.0",
+    "allure-playwright": "^3.17.0",
     "chai": "^6.3.0",
     "dotenv": "^17.4.2",
     "eslint": "8.57.1",
